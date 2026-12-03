@@ -1,0 +1,31 @@
+====================================================================
+PRÁTICA 2 — RECURSO COMPARTILHADO
+====================================================================
+Threads.........: 8
+Incrementos/thread: 1000
+Total esperado..: 8000
+Atraso artificial: 0.200 ms (apenas para expor a corrida)
+
+--------------------------------------------------------------------
+Execução  |   Sem Lock   |   Com Lock   |  Esperado 
+--------------------------------------------------------------------
+    1     |     1003     |     8000     |    8000   
+    2     |     1002     |     8000     |    8000   
+    3     |     1001     |     8000     |    8000   
+--------------------------------------------------------------------
+
+Sem Lock -> valores: [1003, 1002, 1001] | perdas: [6997, 6998, 6999]
+Com Lock -> valores: [8000, 8000, 8000] | perdas: [0, 0, 0]
+
+Tempo médio sem Lock: 0.55 s | com Lock: 4.42 s
+
+✓ Com Lock o resultado foi consistente em todas as execuções.
+✗ Sem Lock houve perda de atualizações (condição de corrida).
+
+Por que join() sozinho não resolve?
+  join() apenas espera a thread terminar; ele não impede que duas
+  threads entrem ao mesmo tempo na seção crítica. A exclusão mútua
+  é responsabilidade do Lock.
+
+O atraso entre leitura e escrita não é sincronização: ele apenas
+  aumenta a janela em que a corrida acontece.
